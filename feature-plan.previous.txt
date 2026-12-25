@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "current_feature": "done",
+  "features": [
+    {
+      "id": "fp-001",
+      "title": "FastAPI skeleton with /v1/models endpoint",
+      "status": "done",
+      "acceptance": ["GET /v1/models returns model list JSON", "Response status 200"],
+      "implementation": ["app/server.py: FastAPI instance with /v1/models route"],
+      "tests": ["tests/test_models.py: verify /v1/models response"]
+    },
+    {
+      "id": "fp-002",
+      "title": "Memory Guard dynamic ceiling fix",
+      "status": "done",
+      "acceptance": ["Preflight check reports accurate ceiling values", "No false WARNING about reclaimable memory"],
+      "implementation": ["app/memory_guard.py: ceiling calculation and reclaim logic"],
+      "tests": ["tests/test_memory_guard.py: verify ceiling accuracy"]
+    },
+    {
+      "id": "fp-003",
+      "title": "SSD prompt caching with configurable stride",
+      "status": "done",
+      "acceptance": ["Boundary snapshots stored every Nth block (stride config)", "Reduced SSD write volume"],
+      "implementation": ["app/ssd_cache.py: incremental KV segments with stride support"],
+      "tests": ["tests/test_ssd_cache.py: verify stride reduction"]
+    }
+  ]
+}
