@@ -145,3 +145,18 @@ def check_prefill_authorized(
 
     # Within the dynamic ceiling — authorize
     return True, "request authorized within dynamic ceiling"
+
+
+def get_memory_headroom(current_usage_gb: float, ceiling: MemoryCeiling) -> float:
+    """Compute the memory headroom remaining within the dynamic ceiling.
+
+    Args:
+        current_usage_gb: Current GB of wired memory in use by the process.
+        ceiling: The computed MemoryCeiling from compute_ceiling().
+
+    Returns:
+        GB of headroom remaining (dynamic_ceiling - current_usage_gb),
+        clamped to 0 if current usage exceeds the dynamic ceiling.
+    """
+    headroom = ceiling.dynamic_ceiling - current_usage_gb
+    return max(0.0, headroom)
